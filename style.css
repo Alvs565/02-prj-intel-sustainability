@@ -1,1 +1,204 @@
-/* Add your CSS here */
+/* Intel Sustainability Timeline Project */
+
+/* Removes default browser spacing */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Main page styling */
+body {
+  background-color: #0a6284;
+  color: #ffffff;
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.6;
+  padding: 20px;
+}
+
+/* Header / Hero Section */
+header {
+  text-align: center;
+  margin-bottom: 40px;
+  padding: 40px 25px;
+  background: linear-gradient(135deg, #0068b5, #00a3e0);
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+/* Centers the header content */
+header div {
+  max-width: 850px;
+  margin: 0 auto;
+}
+
+/* Intel logo */
+header img {
+  max-width: 200px;
+  margin-bottom: 20px;
+}
+
+/* Main heading */
+h1 {
+  font-size: 2.7rem;
+  margin-bottom: 15px;
+  font-weight: bold;
+}
+
+/* Year heading */
+h2 {
+  font-size: 2rem;
+  margin-bottom: 5px;
+  color: #ffffff;
+}
+
+/* Card title */
+h3 {
+  font-size: 1.3rem;
+  margin-bottom: 15px;
+  color: #dff6ff;
+}
+
+/* Paragraph styling */
+p {
+  font-size: 1rem;
+  margin-bottom: 15px;
+}
+
+/* Timeline section - mobile/small screens stack vertically */
+section {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  max-width: 1100px;
+  margin: 0 auto 40px;
+}
+
+/* Timeline cards */
+section > div {
+  background-color: rgba(255, 255, 255, 0.16);
+  padding: 22px;
+  border-radius: 12px;
+  border-left: 6px solid #ffffff;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+}
+
+/* Hover effect for cards */
+section > div:hover {
+  transform: translateY(-6px);
+  background-color: rgba(255, 255, 255, 0.24);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.28);
+}
+
+/* Image container */
+.card-images {
+  margin-bottom: 15px;
+}
+
+/* Card images */
+.card-images img {
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+  border-radius: 8px;
+  display: block;
+}
+
+/* Net-zero AI image */
+.netzero-card-image img {
+  width: 100%;
+  height: 230px;
+  object-fit: contain;
+  background-color: #ffffff;
+  border-radius: 8px;
+  display: block;
+}
+
+/* Bottom scroll message */
+body > p:last-child {
+  text-align: center;
+  font-weight: bold;
+  background-color: rgba(0, 0, 0, 0.18);
+  padding: 15px;
+  border-radius: 8px;
+  max-width: 700px;
+  margin: 20px auto 0;
+}
+
+/* Large screen horizontal scrolling timeline with scroll snap */
+@media (min-width: 900px) {
+  section {
+    flex-direction: row;
+    overflow-x: auto;
+    overflow-y: hidden;
+    max-width: 100%;
+    padding: 10px 20px 30px;
+
+    /* Scroll snap effect */
+    scroll-snap-type: x mandatory;
+    scroll-padding-left: 20px;
+    scroll-behavior: smooth;
+  }
+
+  section > div {
+    flex: 0 0 320px;
+
+    /* Each card snaps into place */
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+
+  /* Cleaner horizontal scrollbar */
+  section::-webkit-scrollbar {
+    height: 10px;
+  }
+
+  section::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.18);
+    border-radius: 10px;
+  }
+
+  section::-webkit-scrollbar-thumb {
+    background: #ffffff;
+    border-radius: 10px;
+  }
+}
+
+  /* Makes the horizontal scrollbar look cleaner */
+  section::-webkit-scrollbar {
+    height: 10px;
+  }
+
+  section::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.18);
+    border-radius: 10px;
+  }
+
+  section::-webkit-scrollbar-thumb {
+    background: #ffffff;
+    border-radius: 10px;
+  }
+
+/* Smaller screen heading adjustment */
+@media (max-width: 600px) {
+  body {
+    padding: 15px;
+  }
+
+  header {
+    padding: 30px 18px;
+  }
+
+  h1 {
+    font-size: 2.1rem;
+  }
+
+  h2 {
+    font-size: 1.7rem;
+  }
+
+  .card-images img {
+    height: 200px;
+  }
+}
