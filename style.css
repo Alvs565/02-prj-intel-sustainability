@@ -66,7 +66,7 @@ p {
 }
 
 /* Timeline section - mobile/small screens stack vertically */
-section {
+.timeline {
   display: flex;
   flex-direction: column;
   gap: 25px;
@@ -75,7 +75,7 @@ section {
 }
 
 /* Timeline cards */
-section > div {
+.timeline > div {
   background-color: rgba(255, 255, 255, 0.16);
   padding: 22px;
   border-radius: 12px;
@@ -84,8 +84,8 @@ section > div {
   transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
 }
 
-/* Hover effect for cards */
-section > div:hover {
+/* Hover effect for timeline cards */
+.timeline > div:hover {
   transform: translateY(-6px);
   background-color: rgba(255, 255, 255, 0.24);
   box-shadow: 0 8px 18px rgba(0, 0, 0, 0.28);
@@ -116,7 +116,7 @@ section > div:hover {
 }
 
 /* Bottom scroll message */
-body > p:last-child {
+body > p {
   text-align: center;
   font-weight: bold;
   background-color: rgba(0, 0, 0, 0.18);
@@ -126,9 +126,34 @@ body > p:last-child {
   margin: 20px auto 0;
 }
 
+/* Bootstrap three-column section styling */
+.container .card {
+  background-color: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  border: none;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* Bootstrap card headings */
+.container .card-title {
+  color: #dff6ff;
+  font-weight: bold;
+}
+
+/* Bootstrap card text */
+.container .card-text {
+  color: #ffffff;
+}
+
+/* Bootstrap section lead text */
+.container .lead {
+  color: #ffffff;
+}
+
 /* Large screen horizontal scrolling timeline with scroll snap */
 @media (min-width: 900px) {
-  section {
+  .timeline {
     flex-direction: row;
     overflow-x: auto;
     overflow-y: hidden;
@@ -141,7 +166,7 @@ body > p:last-child {
     scroll-behavior: smooth;
   }
 
-  section > div {
+  .timeline > div {
     flex: 0 0 320px;
 
     /* Each card snaps into place */
@@ -150,35 +175,20 @@ body > p:last-child {
   }
 
   /* Cleaner horizontal scrollbar */
-  section::-webkit-scrollbar {
+  .timeline::-webkit-scrollbar {
     height: 10px;
   }
 
-  section::-webkit-scrollbar-track {
+  .timeline::-webkit-scrollbar-track {
     background: rgba(255, 255, 255, 0.18);
     border-radius: 10px;
   }
 
-  section::-webkit-scrollbar-thumb {
+  .timeline::-webkit-scrollbar-thumb {
     background: #ffffff;
     border-radius: 10px;
   }
 }
-
-  /* Makes the horizontal scrollbar look cleaner */
-  section::-webkit-scrollbar {
-    height: 10px;
-  }
-
-  section::-webkit-scrollbar-track {
-    background: rgba(255, 255, 255, 0.18);
-    border-radius: 10px;
-  }
-
-  section::-webkit-scrollbar-thumb {
-    background: #ffffff;
-    border-radius: 10px;
-  }
 
 /* Smaller screen heading adjustment */
 @media (max-width: 600px) {
@@ -201,4 +211,126 @@ body > p:last-child {
   .card-images img {
     height: 200px;
   }
+}
+
+/* Newsletter form card */
+.newsletter-card {
+  background-color: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  border: none;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  padding: 24px;
+}
+
+.newsletter-card .form-control,
+.newsletter-card .form-select {
+  padding: 0.6rem 0.75rem;
+  font-size: 0.95rem;
+  border-radius: 0.8rem;
+}
+
+.newsletter-card .form-select {
+  margin-top: 0.35rem;
+  min-height: 2.8rem;
+  padding-right: 2rem;
+}
+
+.newsletter-section {
+  position: relative;
+  left: 50%;
+  right: 50%;
+  margin-left: -50vw;
+  margin-right: -50vw;
+  width: 100vw;
+  background: rgba(255, 255, 255, 0.06);
+  padding: 60px 20px;
+}
+
+.newsletter-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.newsletter-copy {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.9s ease, transform 0.9s ease;
+}
+
+.newsletter-copy.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.newsletter-copy h2 {
+  color: #ffffff;
+  font-size: 2.5rem;
+  line-height: 1.1;
+  margin-bottom: 20px;
+}
+
+.newsletter-copy p {
+  color: #f3f9ff;
+  font-size: 1.05rem;
+  max-width: 500px;
+}
+
+@media (max-width: 991px) {
+  .newsletter-section {
+    padding: 40px 16px;
+  }
+
+  .newsletter-copy h2 {
+    font-size: 2rem;
+  }
+}
+
+
+.newsletter-card .btn {
+  padding: 0.7rem 1rem;
+  font-size: 0.95rem;
+}
+
+/* Newsletter form labels */
+.newsletter-card .form-label,
+.newsletter-card .form-check-label {
+  color: #ffffff;
+}
+
+/* Newsletter form title */
+.newsletter-card .card-title {
+  color: #dff6ff;
+  font-weight: bold;
+}
+
+/* Footer styling */
+.footer-section {
+  background-color: rgba(0, 0, 0, 0.18);
+  border-radius: 12px;
+  margin: 40px auto 0;
+  max-width: 1100px;
+  color: #ffffff;
+}
+
+.footer-section p {
+  margin: 0;
+  color: #ffffff;
+}
+
+.footer-links {
+  padding: 0;
+  margin: 0;
+}
+
+.footer-link {
+  color: #dff6ff;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.footer-link:hover,
+.footer-link:focus {
+  color: #ffffff;
+  text-decoration: underline;
 }

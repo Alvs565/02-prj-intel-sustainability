@@ -1,9 +1,14 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Intel: Sustainability Through the Ages</title>
+   <!-- Bootstrap RTL CSS -->
+<link
+  rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css"
+/>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -28,7 +33,7 @@
   </header>
 
   <!-- Timeline Cards Section -->
-  <section>
+  <section class="timeline">
 
     <!-- Card 1: 1968 -->
     <div>
@@ -156,6 +161,147 @@
       </p>
     </div>
   </section>
-  <p>Scroll sideways to view timeline | Hover over cards to learn more!</p>
+  <p> Scroll sideways to view timeline | Hover over cards to learn more!</p>
+
+  <!-- Three-Column Bootstrap Grid Section -->
+<section class="container my-5" dir="ltr">
+  <div class="text-center mb-4">
+    <h2><strong>Intel Sustainability Highlights</strong></h2>
+    <p class="lead">
+      Explore three key areas of Intel's sustainability work.
+    </p>
+  </div>
+
+  <div class="row g-4">
+    <!-- Column 1 -->
+    <div class="col-12 col-md-4">
+      <div class="card h-100 text-center">
+        <div class="card-body">
+          <h3 class="card-title h5">Climate Action</h3>
+          <p class="card-text">
+            Intel works to reduce greenhouse gas emissions and improve energy efficiency across its operations.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Column 2 -->
+    <div class="col-12 col-md-4">
+      <div class="card h-100 text-center">
+        <div class="card-body">
+          <h3 class="card-title h5">Water Conservation</h3>
+          <p class="card-text">
+            Intel invests in water restoration projects and aims to conserve water used in manufacturing.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Column 3 -->
+    <div class="col-12 col-md-4">
+      <div class="card h-100 text-center">
+        <div class="card-body">
+          <h3 class="card-title h5">Waste Reduction</h3>
+          <p class="card-text">
+            Intel focuses on recycling, reducing landfill waste, and using materials more responsibly.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- Newsletter Subscribe Form Section -->
+<section class="newsletter-section">
+  <div class="newsletter-inner container-fluid">
+    <div class="row align-items-center g-4">
+      <div class="col-12 col-lg-5">
+        <div class="newsletter-copy">
+          <h2>Subscribe to Intel’s Sustainability Newsletter</h2>
+          <p>
+            Get updates about Intel’s sustainability goals, climate action, water conservation, and waste reduction.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-12 col-lg-6 offset-lg-1">
+        <div class="card newsletter-card">
+          <div class="card-body">
+            <form>
+              <div class="mb-3">
+                <label for="subscriberName" class="form-label">Full Name</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="subscriberName"
+                  placeholder="Enter your full name"
+                />
+              </div>
+
+              <div class="mb-3">
+                <label for="subscriberEmail" class="form-label">Email Address</label>
+                <input
+                  type="email"
+                  class="form-control"
+                  id="subscriberEmail"
+                  placeholder="Enter your email"
+                />
+              </div>
+
+              <div class="form-check mb-3">
+                <input
+                  class="form-check-input"
+                  type="checkbox"
+                  id="emailConsent"
+                />
+                <label class="form-check-label" for="emailConsent">
+                  I agree to receive email updates about Intel sustainability news.
+                </label>
+              </div>
+
+              <button type="submit" class="btn btn-primary w-100">
+                Subscribe
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    var target = document.querySelector('.newsletter-copy');
+    if (!target) return;
+
+    var observer = new IntersectionObserver(function (entries, obs) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.25 });
+
+    observer.observe(target);
+  });
+</script>
+
+<footer class="footer-section py-4">
+  <div class="container text-center">
+    <div class="row align-items-center gy-3 justify-content-center">
+      <div class="col-12 col-md-6 text-center">
+        <p class="mb-0">&copy; 2026 Intel Corporation. All rights reserved.</p>
+      </div>
+      <div class="col-12 col-md-6">
+        <ul class="footer-links list-unstyled d-flex justify-content-center gap-3 mb-0">
+          <li><a href="#" class="footer-link">Privacy Policy</a></li>
+          <li><a href="#" class="footer-link">Terms of Use</a></li>
+          <li><a href="#" class="footer-link">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</footer>
 </body>
 </html>
